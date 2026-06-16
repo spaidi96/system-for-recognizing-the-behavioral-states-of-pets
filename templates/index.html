@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Система розпізнавання поведінки тварин</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+  <header>
+    <h1>🐾 Система розпізнавання поведінкових станів</h1>
+  </header>
+
+  <main>
+
+    <!-- Відеопотік -->
+    <section class="video-section">
+      <div class="video-wrapper">
+        <img id="video-feed" src="/video_feed" alt="Відеопотік">
+      </div>
+    </section>
+
+    <!-- Панель керування -->
+    <section class="controls">
+      <h2>Джерело відео</h2>
+      <div class="btn-group">
+        <button onclick="startCamera()" class="btn btn-primary">📷 Камера</button>
+        <label class="btn btn-secondary">
+          📁 Завантажити відео
+          <input type="file" id="file-input" accept="video/*" onchange="uploadVideo(this)" hidden>
+        </label>
+        <button onclick="stopVideo()" class="btn btn-danger">⏹ Стоп</button>
+      </div>
+    </section>
+
+    <!-- Панель стану -->
+    <section class="status-panel">
+
+      <div class="state-card" id="state-card">
+        <div class="state-label">Поточний стан</div>
+        <div class="state-value" id="state-value">—</div>
+        <div class="confidence" id="confidence-value"></div>
+      </div>
+
+      <div class="command-card">
+        <div class="command-label">Команда для робота</div>
+        <div class="command-value" id="command-value">—</div>
+        <div class="command-desc" id="command-desc"></div>
+      </div>
+
+    </section>
+
+    <!-- Статус завантаження -->
+    <div id="upload-status" class="upload-status"></div>
+
+  </main>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
